@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number Challenge</title>
+<style>
+body {
+  margin:0;
+  background:#101522;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+}
+.box {
+  margin:50px 20px;
+  padding:25px;
+  background:#202b40;
+  border-radius:20px;
+}
+h1 {color:#ff5252;}
+input {
+  padding:15px;
+  width:75%;
+  border:0;
+  border-radius:10px;
+  font-size:20px;
+  text-align:center;
+}
+button {
+  padding:14px 25px;
+  margin:10px;
+  border:0;
+  border-radius:10px;
+  background:#ff4242;
+  color:white;
+  font-weight:bold;
+}
+</style>
+</head>
+<body><div class="box">
+<h1>🎮 NUMBER CHALLENGE</h1>
+<p>Tebak angka dari 1 sampai 100</p><h2 id="score">Skor: 0</h2><input id="guess" type="number" placeholder="Masukkan angka"><br>
+<button onclick="check()">TEBAK</button>
+<button onclick="reset()">ULANGI</button><h3 id="result">Ayo mulai bermain!</h3>
+</div><script>
+let number = Math.floor(Math.random()*100)+1;
+let score = 100;
+
+function check(){
+ let guess = Number(document.getElementById("guess").value);
+ let result = document.getElementById("result");
+
+ if(!guess || guess<1 || guess>100){
+   result.innerText="Masukkan angka 1-100!";
+   return;
+ }
+
+ if(guess===number){
+   result.innerText="🎉 KAMU MENANG!";
+ }else{
+   score=Math.max(0,score-10);
+   document.getElementById("score").innerText="Skor: "+score;
+   result.innerText=guess<number?"Terlalu kecil!":"Terlalu besar!";
+ }
+}
+
+function reset(){
+ number=Math.floor(Math.random()*100)+1;
+ score=100;
+ document.getElementById("score").innerText="Skor: 100";
+ document.getElementById("guess").value="";
+ document.getElementById("result").innerText="Game dimulai lagi!";
+}
+</script></body>
+</html>
+
